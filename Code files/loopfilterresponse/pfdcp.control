@@ -1,0 +1,14 @@
+#execution
+
+.control
+osdi pfdcp.osdi
+source pfdcp.sp
+run
+
+plot v(ref) title "Reference Clock"
+plot v(fb) title "Feedback Clock"
+plot v(ref) v(fb) title "Clock Comparison"
+plot v(up) v(dn) title "PFD Up and Down States"
+plot v(output) v(n_rc) title "2nd-Order Loop Filter Response"
+
+.endc
