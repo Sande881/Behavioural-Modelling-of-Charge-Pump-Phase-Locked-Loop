@@ -19,6 +19,11 @@
 
 <img width="900" height="600" alt="image" src="https://github.com/user-attachments/assets/87fe207e-1b93-4e58-8ba3-a97fa0f813a1" />
 
+# PFD-CP Output with 2nd Order Filter
+
+<img width="900" height="600" alt="image" src="https://github.com/user-attachments/assets/d3055d65-7962-47d9-8d1d-9ca650f43973" />
+
+
 
 
 
