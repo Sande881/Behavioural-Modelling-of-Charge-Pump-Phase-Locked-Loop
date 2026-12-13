@@ -7,7 +7,7 @@ Behavioural Modelling of a Charge-Pumped PLL
 This project focuses on the continuous-time behavioral modeling, analog testbench creation, and structured Verification Planning of a Charge-Pumped Phase-Locked Loop (CP-PLL).
 
 ### 1.3 Goals & Objectives
-- Write modular Verilog-AMS behavioral code for a CP-PLL.
+- Write modular Verilog-A behavioral code for a CP-PLL.
 - Introduce physical circuit limitations into the models to verify loop stability under corner conditions.
 - Deliver a complete GitHub repository containing a formal matrix tracking metrics like lock time, acquisition range, reference spur levels, phase margin, and peak overshoot.
 - Create automated simulation scripts using open-source tools to sweep control voltages and input frequency steps, generating waveform analysis.
@@ -28,10 +28,10 @@ This project focuses on the continuous-time behavioral modeling, analog testbenc
 ### 2.2 Software & Tools
 - **OpenVAF:** Compact device modelling compiler.
 - **ngspice:** Circuit simulator utilizing the XSPICE engine for mixed-signal logic.
-- **Verilog-AMS:** For continuous-time behavioral modeling.
+- **Verilog-A:** For continuous-time behavioral modeling.
 
 ### 2.3 Constraints & Challenges
-- OpenVAF does not support the event-driven Verilog-AMS constructs (such as `@(cross)`) required to build the edge-triggered digital logic of the PFD. 
+- OpenVAF does not support the event-driven Verilog-A constructs (such as `@(cross)`) required to build the edge-triggered digital logic of the PFD. 
 
 ---
 
@@ -45,17 +45,17 @@ This project focuses on the continuous-time behavioral modeling, analog testbenc
 
 ### 3.2 Key Decisions & Changes
 - Due to compiler constraints, the PFD and CP implementations were split: the charge-pump is built purely in OpenVAF, while the PFD digital logic is handled externally.
-- Advanced non-idealities planned for later stages, specifically the CP current mismatch and finite output impedance, were implemented early in the foundational Verilog-AMS charge pump model (`pfdcp.va`).
+- Advanced non-idealities planned for later stages, specifically the CP current mismatch and finite output impedance, were implemented early in the foundational Verilog-A charge pump model (`pfdcp.va`).
 
 ### 3.3 Issues & Solutions
-- **Issue:** OpenVAF cannot compile the event-driven Verilog-AMS constructs required for the PFD's edge-triggered digital logic.
+- **Issue:** OpenVAF cannot compile the event-driven Verilog-A constructs required for the PFD's edge-triggered digital logic.
   - **Solution:** The charge pump was modeled in OpenVAF alone, while the PFD logic was successfully offloaded to ngspice's XSPICE engine utilizing simulated ADC/DAC bridges, D-flip-flops, and AND gates.
 
 ---
 
 ## 4. Development Process
 ### 4.1 Initial Steps
-- Drafted the `pfdcp.vams` Verilog-AMS module, establishing continuous-time behavior with variables for threshold voltages (`vthresh`), nominal current (`I_nominal`), mismatch parameters, and output resistance (`R_out`).
+- Drafted the `pfdcp.va` Verilog-A module, establishing continuous-time behavior with variables for threshold voltages (`vthresh`), nominal current (`I_nominal`), mismatch parameters, and output resistance (`R_out`).
 - Constructed a mixed-signal ngspice testbench (`pfdcp.sp`) mapping reference and feedback clocks through XSPICE D-flip-flops to generate UP and DOWN states.
 - Verified the alignment of reference and feedback clock test pulses for accurate phase comparison.
 - Executed control scripts to generate waveform plots, successfully verifying both the mathematical step-response and realistic VDD-clamped outputs under a capacitive load.
