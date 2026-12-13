@@ -1,0 +1,14 @@
+#execution
+
+.control
+osdi pfdcp.osdi
+osdi vco.osdi
+
+source pfdcp.sp
+run
+
+plot v(ref) v(fb) xl 1.9m 2.0m  title "Ref vs Feedback"
+plot v(up) v(dn) xl 1.9m 2.0m  title "PFD Up/Down Pulses"
+plot v(output) v(n_rc) title "CP-PLL Output"
+
+.endc
