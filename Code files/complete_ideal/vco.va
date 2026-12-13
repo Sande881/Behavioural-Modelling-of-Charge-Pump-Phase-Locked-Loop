@@ -1,0 +1,25 @@
+`include "disciplines.vams"
+`include "constants.vams"
+
+module vco(vcont,vout);
+
+input vcont;
+output vout;
+
+electrical vcont;
+electrical vout;
+
+parameter real f0 = 25k;
+parameter real kvco = 188.5k;
+parameter real v_dc = 0.9;
+parameter real v_amp = 0.9;
+
+real w0, w_out, phase;
+
+analog begin
+        w0 = 2 * `M_PI * f0;
+        w_out = w0 + (kvco * V(vcont));
+        phase = idt(w_out, 0.0);
+        V(vout) <+ v_dc + (v_amp * sin(phase));
+end
+endmodule
